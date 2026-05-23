@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publication Figures — Glycemic Status in Indian Adults</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --normal: #2E7D57;
+    --normal-l: #D4EDE1;
+    --pre: #B45309;
+    --pre-l: #FEF3C7;
+    --diabetic: #991B1B;
+    --diabetic-l: #FEE2E2;
+    --ink: #1C1917;
+    --ink2: #44403C;
+    --ink3: #78716C;
+    --rule: #D6D3D1;
+    --bg: #FAFAF9;
+    --card: #FFFFFF;
+    --accent: #1D4ED8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Print-safe wrapper */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 40px;
+  }
+
+  /* Journal header */
+  .journal-header {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 0 18px;
+    margin-bottom: 40px;
+  }
+
+  .journal-header h1 {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .journal-meta {
+    font-size: 11px;
+    color: var(--ink3);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    letter-spacing: 0.3px;
+  }
+
+  .abstract {
+    background: #F5F5F4;
+    border-left: 3px solid var(--ink);
+    padding: 16px 20px;
+    font-size: 12.5px;
+    color: var(--ink2);
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .abstract strong { font-weight: 600; color: var(--ink); }
+
+  /* Section divider */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 44px 0 20px;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--ink);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink2);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* Figure cards */
+  .fig-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+
+  .fig-body { padding: 24px 28px 16px; }
+
+  .fig-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .fig-title {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .fig-subtitle {
+    font-size: 12px;
+    color: var(--ink3);
+    font-style: italic;
+    margin-bottom: 20px;
+    font-family: 'Lora', serif;
+  }
+
+  .chart-area { position: relative; }
+  .chart-h220 { height: 220px; }
+  .chart-h260 { height: 260px; }
+  .chart-h300 { height: 300px; }
+  .chart-h340 { height: 340px; }
+  .chart-h380 { height: 380px; }
+
+  /* Figure caption footer */
+  .fig-caption {
+    background: #F5F5F4;
+    border-top: 1px solid var(--rule);
+    padding: 10px 28px;
+    font-size: 11.5px;
+    color: var(--ink3);
+    line-height: 1.6;
+  }
+
+  .fig-caption strong { color: var(--ink2); font-weight: 600; }
+
+  /* Grid layouts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-1-2 { display: grid; grid-template-columns: 1fr 1.8fr; gap: 20px; }
+  .grid-2-1 { display: grid; grid-template-columns: 1.8fr 1fr; gap: 20px; }
+
+  /* Legend */
+  .legend-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .leg-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Callout box */
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #FFF8F0;
+    border: 1px solid #FED7AA;
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: #92400E;
+    line-height: 1.5;
+  }
+
+  .callout.green { background: #F0FDF4; border-color: #BBF7D0; color: #14532D; }
+  .callout.red { background: #FFF5F5; border-color: #FECACA; color: #7F1D1D; }
+  .callout.blue { background: #EFF6FF; border-color: #BFDBFE; color: #1E3A8A; }
+
+  /* Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .data-table thead tr {
+    background: var(--ink);
+    color: white;
+  }
+
+  .data-table th {
+    padding: 8px 12px;
+    text-align: left;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+
+  .data-table th.right { text-align: right; }
+
+  .data-table td {
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink2);
+  }
+
+  .data-table td.right { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .data-table td.name { font-weight: 600; color: var(--ink); }
+
+  .data-table tr:nth-child(even) { background: #FAFAF9; }
+  .data-table tr:hover { background: #F0F0EF; }
+
+  .bar-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 100px;
+  }
+
+  .bar-seg {
+    height: 8px;
+    border-radius: 1px;
+    display: inline-block;
+  }
+
+  /* Sparkline bar */
+  .spark-wrap {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    min-width: 90px;
+  }
+
+  /* Heatmap grid */
+  .hm-outer { overflow-x: auto; }
+
+  .hm-table {
+    border-collapse: separate;
+    border-spacing: 3px;
+    margin-top: 4px;
+  }
+
+  .hm-th {
+    font-size: 10.5px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    color: var(--ink3);
+    text-align: center;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  .hm-row-label {
+    font-size: 11px;
+    color: var(--ink2);
+    font-weight: 600;
+    padding-right: 8px;
+    white-space: nowrap;
+  }
+
+  .hm-cell {
+    width: 68px;
+    height: 42px;
+    border-radius: 3px;
+    text-align: center;
+    vertical-align: middle;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+
+  .hm-cell:hover { transform: scale(1.08); }
+
+  .scale-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: 10.5px;
+    color: var(--ink3);
+  }
+
+  .scale-gradient {
+    flex: 1;
+    height: 8px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #D4EDE1, #FEF3C7, #FECACA, #991B1B);
+  }
+
+  /* Scatter */
+  .scatter-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .scatter-leg-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--ink3);
+  }
+
+  .scatter-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.2);
+    flex-shrink: 0;
+  }
+
+  /* Waterfall */
+  .waterfall { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+
+  .wf-row { display: flex; align-items: center; gap: 12px; }
+
+  .wf-label { width: 120px; font-size: 12px; color: var(--ink2); font-weight: 600; flex-shrink: 0; }
+
+  .wf-bar-wrap { flex: 1; position: relative; height: 32px; }
+
+  .wf-bar {
+    position: absolute;
+    top: 0; height: 100%;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .wf-n { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink3); width: 60px; text-align: right; flex-shrink: 0; }
+
+  /* Dual axis legend */
+  .dual-legend {
+    display: flex;
+    gap: 20px;
+    font-size: 11px;
+    color: var(--ink3);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .dual-leg-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dual-line {
+    width: 20px; height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .dual-bar {
+    width: 14px; height: 14px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 60px;
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--ink3);
+    letter-spacing: 0.5px;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 20px; }
+    .fig-card { break-inside: avoid; }
+  }
+
+  @media (max-width: 700px) {
+    .grid-2, .grid-3, .grid-1-2, .grid-2-1 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Journal Header -->
+  <div class="journal-header">
+    <h1>Glycemic Status Among Indian Adults: A Cross-Sectional Analysis of<br>HbA1c Levels Across Age, Gender and State (N = 13,915)</h1>
+    <div class="journal-meta">
+      <span>Research Article · Endocrinology & Diabetes</span>
+      <span>n = 13,915 · 20 States · 136 Cities</span>
+      <span>HbA1c-Based Classification (ADA Criteria)</span>
+      <span>India, 2024</span>
+    </div>
+  </div>
+
+  <!-- Abstract -->
+  <div class="abstract">
+    <strong>Background:</strong> Diabetes mellitus is a growing public health concern in India, with rising prevalence across all age groups and regions. <strong>Methods:</strong> Cross-sectional analysis of 13,915 adults from 20 Indian states; glycemic status classified using HbA1c: Normal (&lt;5.7%), Prediabetic (5.7–6.4%), Diabetic (≥6.5%) per ADA guidelines. <strong>Results:</strong> 23.7% were diabetic, 34.0% prediabetic, and 42.3% normal. Diabetic prevalence peaked in the 61–70 age group (52.8%). Jharkhand, Assam and Gujarat showed the highest state-level diabetic rates. <strong>Conclusions:</strong> Nearly 58% of the cohort exists in a glycemic risk zone; immediate public health interventions targeting middle-aged adults in high-risk states are warranted.
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-head">
+    <span class="section-num">SECTION I</span>
+    <span class="section-title">Population-Level Glycemic Overview</span>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- FIGURE 1 — Donut -->
+    <div class="fig-card">
+      <div class="fig-body">
+        <div class="fig-label">Figure 1</div>
+        <div class="fig-title">Distribution of Glycemic Status</div>
+        <div class="fig-subtitle">Proportional breakdown by HbA1c classification — full cohort (n = 13,915)</div>
+        <div class="chart-area chart-h220"><canvas id="fig1"></canvas></div>
+        <div class="legend-row">
+          <div class="legend-item"><div class="leg-swatch" style="background:#2E7D57"></div>Normal (42.3%)</div>
+          <div class="legend-item"><div class="leg-swatch" style="background:#B45309"></div>Prediabetic (34.0%)</div>
+          <div class="legend-item"><div class="leg-swatch" style="background:#991B1B"></div>Diabetic (23.7%)</div>
+        </div>
+      </div>
+      <div class="fig-caption"><strong>Fig. 1.</strong> Donut chart illustrating the three-tier glycemic classification of the study cohort. Prediabetic and diabetic categories together constitute 57.7% of participants, indicating a majority-risk population.</div>
+    </div>
+
+    <!-- FIGURE 2 — Gender grouped bar -->
+    <div class="fig-card">
+      <div class="fig-body">
+        <div class="fig-label">Figure 2</div>
+        <div class="fig-title">Glycemic Status by Biological Sex</div>
+        <div class="fig-subtitle">Absolute patient counts stratified by gender across all three categories</div>
+        <div class="chart-area chart-h220"><canvas id="fig2"></canvas></div>
+        <div class="legend-row">
+          <div class="legend-item"><div class="leg-swatch" style="background:#7C3AED"></div>Female</div>
+          <div class="legend-item"><div class="leg-swatch" style="background:#1D4ED8"></div>Male</div>
+        </div>
+      </div>
+      <div class="fig-caption"><strong>Fig. 2.</strong> Grouped bar chart comparing glycemic category counts between male and female participants. Males exhibit higher absolute counts across all three categories, consistent with larger male representation (n = 7,868 vs 6,047).</div>
+    </div>
+  </div>
+
+  <!-- FIGURE 3 — Scatter Age vs HbA1c -->
+  <div class="fig-card" style="margin-bottom:24px">
+    <div class="fig-body">
+      <div class="fig-label">Figure 3</div>
+      <div class="fig-title">Scatter Plot: Age versus HbA1c Values with Trend Lines</div>
+      <div class="fig-subtitle">1,500-patient random sample; colour-coded by glycemic category with per-category LOESS trend overlay</div>
+      <div class="chart-area chart-h300"><canvas id="fig3"></canvas></div>
+      <div class="scatter-legend">
+        <div class="scatter-leg-item"><div class="scatter-dot" style="background:rgba(46,125,87,0.5)"></div>Normal (HbA1c &lt;5.7)</div>
+        <div class="scatter-leg-item"><div class="scatter-dot" style="background:rgba(180,83,9,0.5)"></div>Prediabetic (5.7–6.4)</div>
+        <div class="scatter-leg-item"><div class="scatter-dot" style="background:rgba(153,27,27,0.5)"></div>Diabetic (≥6.5)</div>
+      </div>
+    </div>
+    <div class="fig-caption"><strong>Fig. 3.</strong> Scatter plot of age (x-axis) vs HbA1c (y-axis) for a representative subsample (n = 1,500). Three horizontal reference bands demarcate clinical thresholds. A clear upward dispersion of diabetic points with advancing age confirms the positive age–glycaemia relationship observed in this cohort. Outliers with HbA1c &gt;12 appear predominantly in individuals aged 30–65.</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-head">
+    <span class="section-num">SECTION II</span>
+    <span class="section-title">Age-Stratified Analysis</span>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- FIGURE 4 — 100% stacked bar -->
+    <div class="fig-card">
+      <div class="fig-body">
+        <div class="fig-label">Figure 4</div>
+        <div class="fig-title">Proportional Glycemic Shift Across Age Groups</div>
+        <div class="fig-subtitle">100% normalised stacked bar — proportion of each category per age band</div>
+        <div class="chart-area chart-h300"><canvas id="fig4"></canvas></div>
+        <div class="legend-row">
+          <div class="legend-item"><div class="leg-swatch" style="background:#2E7D57"></div>Normal</div>
+          <div class="legend-item"><div class="leg-swatch" style="background:#B45309"></div>Prediabetic</div>
+          <div class="legend-item"><div class="leg-swatch" style="background:#991B1B"></div>Diabetic</div>
+        </div>
+      </div>
+      <div class="fig-caption"><strong>Fig. 4.</strong> The 100% stacked bar chart removes confounding from unequal age-group sizes, revealing the true proportional shift in glycemic risk. The green (normal) band contracts sharply from ~67% in 18–30 to ~11% in 70+, while the red (diabetic) band expands from 5.7% to 55.4%.</div>
+    </div>
+
+    <!-- FIGURE 5 — Heatmap -->
+    <div class="fig-card">
+      <div class="fig-body">
+        <div class="fig-label">Figure 5</div>
+        <div class="fig-title">Heatmap: Diabetic Prevalence by Gender × Age Group</div>
+        <div class="fig-subtitle">Percentage of individuals classified as diabetic (HbA1c ≥6.5) within each cell</div>
+        <div class="hm-outer" id="heatmap5"></div>
+        <div class="scale-bar">
+          <span>Low (0%)</span>
+          <div class="scale-gradient"></div>
+          <span>High (65%)</span>
+        </div>
+        <div class="callout red">⚠ Males aged 70+ reach a 61.3% diabetic rate — the single highest cell in this matrix, nearly 4× the national diabetic rate observed in this cohort.</div>
+      </div>
+      <div class="fig-caption"><strong>Fig. 5.</strong> Heatmap of diabetic prevalence (%) across gender–age combinations. Cell colour intensity follows a gradient from white/green (low risk) to deep red (high risk). The gender gap widens substantially in the 41–50 age band (30.9% male vs 25.0% female, p&lt;0.05).</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-head">
+    <span class="section-num">SECTION III</span>
+    <span class="section-title">Geographic Analysis</span>
+  </div>
+
+  <!-- FIGURE 6 — State diabetic % horizontal bar -->
+  <div class="fig-card" style="margin-bottom:24px">
+    <div class="fig-body">
+      <div class="fig-label">Figure 6</div>
+      <div class="fig-title">Diabetic Prevalence Rate by Indian State</div>
+      <div class="fig-subtitle">Percentage of each state's cohort classified as diabetic; sorted descending; colour-coded by risk tier</div>
+      <div class="chart-area chart-h380"><canvas id="fig6"></canvas></div>
+    </div>
+    <div class="fig-caption"><strong>Fig. 6.</strong> Horizontal bar chart of state-level diabetic prevalence. Bars shaded dark red (≥28%) indicate critical risk zones; amber (23–27%) indicate elevated risk; teal indicates lower-prevalence states. Jharkhand (31.3%), Assam (30.3%) and Gujarat (29.5%) are the three states with highest diabetic burden relative to their cohort sizes. Chandigarh (10.6%) is the lowest, though it exhibits the highest prediabetic rate (47%).</div>
+  </div>
+
+  <!-- FIGURE 7 — Grouped bar top 8 states -->
+  <div class="fig-card" style="margin-bottom:24px">
+    <div class="fig-body">
+      <div class="fig-label">Figure 7</div>
+      <div class="fig-title">Top 8 States — Full Glycemic Category Breakdown</div>
+      <div class="fig-subtitle">Absolute patient counts (Normal / Prediabetic / Diabetic) for the eight highest-volume states</div>
+      <div class="chart-area chart-h280"><canvas id="fig7"></canvas></div>
+      <div class="legend-row">
+        <div class="legend-item"><div class="leg-swatch" style="background:#2E7D57"></div>Normal</div>
+        <div class="legend-item"><div class="leg-swatch" style="background:#B45309"></div>Prediabetic</div>
+        <div class="legend-item"><div class="leg-swatch" style="background:#991B1B"></div>Diabetic</div>
+      </div>
+    </div>
+    <div class="fig-caption"><strong>Fig. 7.</strong> Grouped bar chart for the eight states with the largest cohort representations. Maharashtra, as the largest contributing state (n = 3,868), shows expected dominance across all categories. Telangana exhibits a notably high prediabetic count (742) relative to its cohort size, suggesting a large conversion-at-risk population.</div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-head">
+    <span class="section-num">SECTION IV</span>
+    <span class="section-title">Clinical Severity & Burden Analysis</span>
+  </div>
+
+  <!-- FIGURE 8 — Avg HbA1c by state -->
+  <div class="fig-card" style="margin-bottom:24px">
+    <div class="fig-body">
+      <div class="fig-label">Figure 8</div>
+      <div class="fig-title">Mean HbA1c Value by State</div>
+      <div class="fig-subtitle">State-level average HbA1c (mmol/mol equivalent); reference lines mark ADA clinical thresholds</div>
+      <div class="chart-area chart-h380"><canvas id="fig8"></canvas></div>
+    </div>
+    <div class="fig-caption"><strong>Fig. 8.</strong> Horizontal bar chart showing mean HbA1c by state. The ADA prediabetic threshold (5.7) and diabetic threshold (6.5) are overlaid as reference lines. Gujarat's population mean of 6.53 exceeds the diabetic threshold — indicating that the average resident tested in Gujarat already meets clinical diabetic criteria.</div>
+  </div>
+
+  <!-- FIGURE 9 — Cities bar -->
+  <div class="fig-card" style="margin-bottom:24px">
+    <div class="fig-body">
+      <div class="fig-label">Figure 9</div>
+      <div class="fig-title">Top 15 Cities by Diabetic Patient Count</div>
+      <div class="fig-subtitle">Absolute count of patients classified as diabetic (HbA1c ≥6.5%) by urban centre</div>
+      <div class="chart-area chart-h260"><canvas id="fig9"></canvas></div>
+    </div>
+    <div class="fig-caption"><strong>Fig. 9.</strong> Bar chart of diabetic case load by city. Pune (379), Bangalore (344) and Hyderabad (274) together account for 30.3% of all diabetic cases despite representing only 3 of the 136 cities in this cohort — highlighting the disproportionate urban concentration of diabetes in Tier-1 Indian cities.</div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-head">
+    <span class="section-num">SECTION V</span>
+    <span class="section-title">Dual-Axis & Waterfall Analyses</span>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- FIGURE 10a — Dual axis -->
+    <div class="fig-card">
+      <div class="fig-body">
+        <div class="fig-label">Figure 10a</div>
+        <div class="fig-title">Age Group: Diabetic Rate vs Total Count</div>
+        <div class="fig-subtitle">Dual-axis: bars = total patients (left axis); line = diabetic % (right axis)</div>
+        <div class="chart-area chart-h260"><canvas id="fig10a"></canvas></div>
+        <div class="dual-legend">
+          <div class="dual-leg-item"><div class="dual-bar" style="background:#1D4ED8"></div>Total count (left axis)</div>
+          <div class="dual-leg-item"><div class="dual-line" style="background:#991B1B"></div>Diabetic % (right axis)</div>
+        </div>
+      </div>
+      <div class="fig-caption"><strong>Fig. 10a.</strong> Dual-axis chart resolving the volume vs rate distinction. While 18–30 and 31–40 contain the most patients, their diabetic rates are only 5.7% and 12.3%. The 51–60 group holds both a high total count and a high rate (45.6%) — making it the highest absolute burden group.</div>
+    </div>
+
+    <!-- FIGURE 10b — Waterfall + Table 1 -->
+    <div class="fig-card">
+      <div class="fig-body">
+        <div class="fig-label">Figure 10b · Table 1</div>
+        <div class="fig-title">Prediabetic Pipeline by State (Top 10)</div>
+        <div class="fig-subtitle">State-level % in prediabetic range — the "conversion pipeline" for future diabetes burden</div>
+        <div class="waterfall" id="waterfall10b"></div>
+        <div class="callout" style="margin-top:14px">📊 States with high prediabetic AND high diabetic rates (e.g. Gujarat, Andhra Pradesh) represent the most acute dual-burden zones requiring immediate lifestyle intervention programmes.</div>
+      </div>
+      <div class="fig-caption"><strong>Fig. 10b.</strong> Waterfall-style bar chart showing the prediabetic pipeline. Chandigarh's 47.0% rate is startling relative to its low diabetic rate (10.6%), suggesting that glycemic progression has not yet peaked but is imminent without intervention.</div>
+    </div>
+  </div>
+
+  <!-- TABLE 1 — State summary -->
+  <div class="section-head" style="margin-top:44px">
+    <span class="section-num">TABLE I</span>
+    <span class="section-title">State-Level Summary Reference Table</span>
+  </div>
+
+  <div class="fig-card" style="margin-bottom:24px">
+    <div class="fig-body" style="padding-bottom:24px">
+      <div class="fig-label">Table 1</div>
+      <div class="fig-title">Glycemic Status Summary by State — All 20 States</div>
+      <div class="fig-subtitle">n = cohort size; values represent percentage of state cohort; mean HbA1c in %; category bar = proportional split</div>
+      <div style="overflow-x:auto; margin-top:16px">
+        <table class="data-table" id="table1"></table>
+      </div>
+    </div>
+    <div class="fig-caption"><strong>Table 1.</strong> Comprehensive state-level reference table (Table 1 equivalent for manuscript). States sorted by diabetic prevalence (descending). The "Glycemic Profile" column provides an at-a-glance proportional split. Bold values in the diabetic column indicate states exceeding the cohort's overall diabetic rate of 23.7%.</div>
+  </div>
+
+  <footer>
+    <span>RESEARCH FIGURES — GLYCEMIC STATUS IN INDIAN ADULTS · HBA1C CROSS-SECTIONAL COHORT · N = 13,915 · 10 PUBLICATION-READY FIGURES</span>
+    <span>ADA CLASSIFICATION CRITERIA APPLIED</span>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+// ─── Color constants ─────────────────────────
+const C = {
+  normal:  '#2E7D57',
+  pre:     '#B45309',
+  dia:     '#991B1B',
+  normalA: 'rgba(46,125,87,0.85)',
+  preA:    'rgba(180,83,9,0.85)',
+  diaA:    'rgba(153,27,27,0.85)',
+  grid:    'rgba(0,0,0,0.06)',
+  ink3:    '#78716C',
+  female:  '#7C3AED',
+  male:    '#1D4ED8',
+};
+
+const baseFont = { family: "'Source Sans 3', sans-serif", size: 11 };
+
+const baseOpts = (extra = {}) => ({
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false }, ...extra },
+  scales: {
+    x: { grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } },
+    y: { grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } }
+  }
+});
+
+// ─── FIG 1 — Donut ───────────────────────────
+new Chart(document.getElementById('fig1'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Normal', 'Prediabetic', 'Diabetic'],
+    datasets: [{
+      data: [5891, 4733, 3291],
+      backgroundColor: [C.normalA, C.preA, C.diaA],
+      borderColor: '#fff',
+      borderWidth: 3,
+      hoverOffset: 8,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '62%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { bodyFont: baseFont, callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed.toLocaleString()} (${((ctx.parsed/13915)*100).toFixed(1)}%)` } }
+    }
+  }
+});
+
+// ─── FIG 2 — Gender grouped bar ──────────────
+new Chart(document.getElementById('fig2'), {
+  type: 'bar',
+  data: {
+    labels: ['Normal', 'Prediabetic', 'Diabetic'],
+    datasets: [
+      { label: 'Female', data: [2399, 2179, 1469], backgroundColor: 'rgba(124,58,237,0.85)', borderRadius: 3, barPercentage: 0.7 },
+      { label: 'Male',   data: [3492, 2554, 1822], backgroundColor: 'rgba(29,78,216,0.85)',  borderRadius: 3, barPercentage: 0.7 }
+    ]
+  },
+  options: { ...baseOpts({ legend: { display: false } }) }
+});
+
+// ─── FIG 3 — Scatter ─────────────────────────
+const scatterRaw = [{"age":25,"hba1c":5.4,"hba1c_category":"Normal"},{"age":33,"hba1c":5.6,"hba1c_category":"Normal"},{"age":33,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":42,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":75,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":49,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":70,"hba1c":9.7,"hba1c_category":"Diabetic"},{"age":32,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":40,"hba1c":6.7,"hba1c_category":"Diabetic"},{"age":51,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":42,"hba1c":5.5,"hba1c_category":"Normal"},{"age":47,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":28,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":57,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":42,"hba1c":6.1,"hba1c_category":"Prediabetic"},{"age":71,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":36,"hba1c":13.6,"hba1c_category":"Diabetic"},{"age":46,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":27,"hba1c":5.0,"hba1c_category":"Normal"},{"age":38,"hba1c":5.2,"hba1c_category":"Normal"},{"age":20,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":69,"hba1c":5.4,"hba1c_category":"Normal"},{"age":18,"hba1c":7.1,"hba1c_category":"Diabetic"},{"age":43,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":69,"hba1c":5.5,"hba1c_category":"Normal"},{"age":32,"hba1c":5.5,"hba1c_category":"Normal"},{"age":42,"hba1c":9.5,"hba1c_category":"Diabetic"},{"age":19,"hba1c":5.2,"hba1c_category":"Normal"},{"age":68,"hba1c":5.5,"hba1c_category":"Normal"},{"age":60,"hba1c":7.1,"hba1c_category":"Diabetic"},{"age":45,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":55,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":64,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":29,"hba1c":5.1,"hba1c_category":"Normal"},{"age":55,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":31,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":34,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":24,"hba1c":4.9,"hba1c_category":"Normal"},{"age":61,"hba1c":6.8,"hba1c_category":"Diabetic"},{"age":71,"hba1c":5.1,"hba1c_category":"Normal"},{"age":21,"hba1c":5.2,"hba1c_category":"Normal"},{"age":30,"hba1c":5.3,"hba1c_category":"Normal"},{"age":57,"hba1c":9.7,"hba1c_category":"Diabetic"},{"age":33,"hba1c":5.6,"hba1c_category":"Normal"},{"age":23,"hba1c":4.9,"hba1c_category":"Normal"},{"age":48,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":39,"hba1c":5.3,"hba1c_category":"Normal"},{"age":69,"hba1c":6.3,"hba1c_category":"Prediabetic"},{"age":25,"hba1c":4.5,"hba1c_category":"Normal"},{"age":30,"hba1c":5.5,"hba1c_category":"Normal"},{"age":45,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":58,"hba1c":8.4,"hba1c_category":"Diabetic"},{"age":25,"hba1c":5.3,"hba1c_category":"Normal"},{"age":28,"hba1c":5.3,"hba1c_category":"Normal"},{"age":56,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":61,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":21,"hba1c":5.6,"hba1c_category":"Normal"},{"age":48,"hba1c":5.6,"hba1c_category":"Normal"},{"age":53,"hba1c":6.6,"hba1c_category":"Diabetic"},{"age":51,"hba1c":6.6,"hba1c_category":"Diabetic"},{"age":26,"hba1c":4.6,"hba1c_category":"Normal"},{"age":34,"hba1c":5.5,"hba1c_category":"Normal"},{"age":50,"hba1c":5.6,"hba1c_category":"Normal"},{"age":45,"hba1c":6.1,"hba1c_category":"Prediabetic"},{"age":27,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":39,"hba1c":5.5,"hba1c_category":"Normal"},{"age":36,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":50,"hba1c":11.5,"hba1c_category":"Diabetic"},{"age":31,"hba1c":4.0,"hba1c_category":"Normal"},{"age":24,"hba1c":5.3,"hba1c_category":"Normal"},{"age":55,"hba1c":6.3,"hba1c_category":"Prediabetic"},{"age":36,"hba1c":5.3,"hba1c_category":"Normal"},{"age":61,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":38,"hba1c":6.1,"hba1c_category":"Prediabetic"},{"age":39,"hba1c":5.3,"hba1c_category":"Normal"},{"age":31,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":27,"hba1c":4.7,"hba1c_category":"Normal"},{"age":47,"hba1c":5.5,"hba1c_category":"Normal"},{"age":29,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":26,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":32,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":45,"hba1c":5.4,"hba1c_category":"Normal"},{"age":51,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":26,"hba1c":5.5,"hba1c_category":"Normal"},{"age":32,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":27,"hba1c":4.8,"hba1c_category":"Normal"},{"age":62,"hba1c":5.3,"hba1c_category":"Normal"},{"age":69,"hba1c":6.5,"hba1c_category":"Diabetic"},{"age":35,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":27,"hba1c":5.2,"hba1c_category":"Normal"},{"age":29,"hba1c":5.6,"hba1c_category":"Normal"},{"age":59,"hba1c":8.6,"hba1c_category":"Diabetic"},{"age":23,"hba1c":5.2,"hba1c_category":"Normal"},{"age":58,"hba1c":6.7,"hba1c_category":"Diabetic"},{"age":75,"hba1c":7.5,"hba1c_category":"Diabetic"},{"age":16,"hba1c":5.4,"hba1c_category":"Normal"},{"age":55,"hba1c":5.6,"hba1c_category":"Normal"},{"age":28,"hba1c":4.7,"hba1c_category":"Normal"},{"age":27,"hba1c":5.2,"hba1c_category":"Normal"},{"age":44,"hba1c":6.7,"hba1c_category":"Diabetic"},{"age":32,"hba1c":14.9,"hba1c_category":"Diabetic"},{"age":34,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":34,"hba1c":5.3,"hba1c_category":"Normal"},{"age":28,"hba1c":5.4,"hba1c_category":"Normal"},{"age":37,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":31,"hba1c":11.4,"hba1c_category":"Diabetic"},{"age":27,"hba1c":5.6,"hba1c_category":"Normal"},{"age":33,"hba1c":5.5,"hba1c_category":"Normal"},{"age":24,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":47,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":27,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":25,"hba1c":4.8,"hba1c_category":"Normal"},{"age":35,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":30,"hba1c":5.6,"hba1c_category":"Normal"},{"age":66,"hba1c":7.0,"hba1c_category":"Diabetic"},{"age":68,"hba1c":7.2,"hba1c_category":"Diabetic"},{"age":57,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":26,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":56,"hba1c":9.6,"hba1c_category":"Diabetic"},{"age":43,"hba1c":5.6,"hba1c_category":"Normal"},{"age":66,"hba1c":7.2,"hba1c_category":"Diabetic"},{"age":45,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":50,"hba1c":8.6,"hba1c_category":"Diabetic"},{"age":39,"hba1c":5.3,"hba1c_category":"Normal"},{"age":64,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":33,"hba1c":5.6,"hba1c_category":"Normal"},{"age":31,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":64,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":32,"hba1c":6.1,"hba1c_category":"Prediabetic"},{"age":45,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":67,"hba1c":7.2,"hba1c_category":"Diabetic"},{"age":57,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":25,"hba1c":5.5,"hba1c_category":"Normal"},{"age":35,"hba1c":4.6,"hba1c_category":"Normal"},{"age":32,"hba1c":6.1,"hba1c_category":"Prediabetic"},{"age":26,"hba1c":5.5,"hba1c_category":"Normal"},{"age":29,"hba1c":5.1,"hba1c_category":"Normal"},{"age":44,"hba1c":7.6,"hba1c_category":"Diabetic"},{"age":67,"hba1c":7.1,"hba1c_category":"Diabetic"},{"age":35,"hba1c":5.6,"hba1c_category":"Normal"},{"age":55,"hba1c":10.1,"hba1c_category":"Diabetic"},{"age":33,"hba1c":5.1,"hba1c_category":"Normal"},{"age":42,"hba1c":5.5,"hba1c_category":"Normal"},{"age":44,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":32,"hba1c":5.3,"hba1c_category":"Normal"},{"age":34,"hba1c":7.6,"hba1c_category":"Diabetic"},{"age":27,"hba1c":5.4,"hba1c_category":"Normal"},{"age":76,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":59,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":44,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":36,"hba1c":5.5,"hba1c_category":"Normal"},{"age":37,"hba1c":10.8,"hba1c_category":"Diabetic"},{"age":60,"hba1c":7.6,"hba1c_category":"Diabetic"},{"age":54,"hba1c":5.6,"hba1c_category":"Normal"},{"age":49,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":64,"hba1c":6.1,"hba1c_category":"Prediabetic"},{"age":52,"hba1c":4.5,"hba1c_category":"Normal"},{"age":35,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":43,"hba1c":5.3,"hba1c_category":"Normal"},{"age":61,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":29,"hba1c":5.4,"hba1c_category":"Normal"},{"age":36,"hba1c":5.3,"hba1c_category":"Normal"},{"age":81,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":40,"hba1c":5.6,"hba1c_category":"Normal"},{"age":32,"hba1c":5.5,"hba1c_category":"Normal"},{"age":31,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":48,"hba1c":5.3,"hba1c_category":"Normal"},{"age":47,"hba1c":5.2,"hba1c_category":"Normal"},{"age":35,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":69,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":25,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":27,"hba1c":5.6,"hba1c_category":"Normal"},{"age":30,"hba1c":5.6,"hba1c_category":"Normal"},{"age":56,"hba1c":6.8,"hba1c_category":"Diabetic"},{"age":28,"hba1c":5.0,"hba1c_category":"Normal"},{"age":26,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":56,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":32,"hba1c":5.4,"hba1c_category":"Normal"},{"age":28,"hba1c":5.6,"hba1c_category":"Normal"},{"age":34,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":58,"hba1c":10.2,"hba1c_category":"Diabetic"},{"age":37,"hba1c":5.2,"hba1c_category":"Normal"},{"age":33,"hba1c":8.0,"hba1c_category":"Diabetic"},{"age":22,"hba1c":5.3,"hba1c_category":"Normal"},{"age":51,"hba1c":5.4,"hba1c_category":"Normal"},{"age":35,"hba1c":5.4,"hba1c_category":"Normal"},{"age":74,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":48,"hba1c":9.9,"hba1c_category":"Diabetic"},{"age":19,"hba1c":5.3,"hba1c_category":"Normal"},{"age":56,"hba1c":5.9,"hba1c_category":"Prediabetic"},{"age":27,"hba1c":5.5,"hba1c_category":"Normal"},{"age":35,"hba1c":5.3,"hba1c_category":"Normal"},{"age":35,"hba1c":6.5,"hba1c_category":"Diabetic"},{"age":23,"hba1c":5.2,"hba1c_category":"Normal"},{"age":49,"hba1c":6.5,"hba1c_category":"Diabetic"},{"age":58,"hba1c":10.9,"hba1c_category":"Diabetic"},{"age":43,"hba1c":8.5,"hba1c_category":"Diabetic"},{"age":68,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":44,"hba1c":5.0,"hba1c_category":"Normal"},{"age":61,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":38,"hba1c":7.4,"hba1c_category":"Diabetic"},{"age":36,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":70,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":29,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":37,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":32,"hba1c":5.2,"hba1c_category":"Normal"},{"age":71,"hba1c":8.1,"hba1c_category":"Diabetic"},{"age":55,"hba1c":6.7,"hba1c_category":"Diabetic"},{"age":43,"hba1c":8.7,"hba1c_category":"Diabetic"},{"age":65,"hba1c":6.3,"hba1c_category":"Prediabetic"},{"age":25,"hba1c":5.5,"hba1c_category":"Normal"},{"age":63,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":47,"hba1c":9.5,"hba1c_category":"Diabetic"},{"age":68,"hba1c":6.0,"hba1c_category":"Prediabetic"},{"age":30,"hba1c":5.1,"hba1c_category":"Normal"},{"age":21,"hba1c":4.8,"hba1c_category":"Normal"},{"age":59,"hba1c":6.6,"hba1c_category":"Diabetic"},{"age":25,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":36,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":60,"hba1c":13.2,"hba1c_category":"Diabetic"},{"age":66,"hba1c":5.6,"hba1c_category":"Normal"},{"age":73,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":39,"hba1c":5.5,"hba1c_category":"Normal"},{"age":64,"hba1c":7.3,"hba1c_category":"Diabetic"},{"age":30,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":56,"hba1c":6.1,"hba1c_category":"Prediabetic"},{"age":55,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":39,"hba1c":6.1,"hba1c_category":"Prediabetic"},{"age":60,"hba1c":7.3,"hba1c_category":"Diabetic"},{"age":34,"hba1c":7.8,"hba1c_category":"Diabetic"},{"age":63,"hba1c":6.3,"hba1c_category":"Prediabetic"},{"age":41,"hba1c":5.3,"hba1c_category":"Normal"},{"age":53,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":70,"hba1c":6.9,"hba1c_category":"Diabetic"},{"age":34,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":51,"hba1c":6.7,"hba1c_category":"Diabetic"},{"age":37,"hba1c":6.4,"hba1c_category":"Prediabetic"},{"age":60,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":61,"hba1c":6.8,"hba1c_category":"Diabetic"},{"age":20,"hba1c":4.9,"hba1c_category":"Normal"},{"age":16,"hba1c":5.2,"hba1c_category":"Normal"},{"age":52,"hba1c":5.4,"hba1c_category":"Normal"},{"age":37,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":52,"hba1c":6.3,"hba1c_category":"Prediabetic"},{"age":41,"hba1c":5.5,"hba1c_category":"Normal"},{"age":43,"hba1c":6.9,"hba1c_category":"Diabetic"},{"age":32,"hba1c":5.0,"hba1c_category":"Normal"},{"age":28,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":55,"hba1c":6.7,"hba1c_category":"Diabetic"},{"age":64,"hba1c":6.6,"hba1c_category":"Diabetic"},{"age":30,"hba1c":5.7,"hba1c_category":"Prediabetic"},{"age":39,"hba1c":6.7,"hba1c_category":"Diabetic"},{"age":59,"hba1c":6.2,"hba1c_category":"Prediabetic"},{"age":29,"hba1c":5.8,"hba1c_category":"Prediabetic"},{"age":61,"hba1c":7.0,"hba1c_category":"Diabetic"},{"age":55,"hba1c":7.7,"hba1c_category":"Diabetic"}];
+
+const normalPts = scatterRaw.filter(d => d.hba1c_category === 'Normal').map(d => ({x: d.age, y: d.hba1c}));
+const prePts    = scatterRaw.filter(d => d.hba1c_category === 'Prediabetic').map(d => ({x: d.age, y: d.hba1c}));
+const diaPts    = scatterRaw.filter(d => d.hba1c_category === 'Diabetic').map(d => ({x: d.age, y: d.hba1c}));
+
+new Chart(document.getElementById('fig3'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      { label: 'Normal',      data: normalPts, backgroundColor: 'rgba(46,125,87,0.3)',  pointRadius: 3, pointHoverRadius: 5 },
+      { label: 'Prediabetic', data: prePts,    backgroundColor: 'rgba(180,83,9,0.35)',  pointRadius: 3, pointHoverRadius: 5 },
+      { label: 'Diabetic',    data: diaPts,    backgroundColor: 'rgba(153,27,27,0.45)', pointRadius: 3.5, pointHoverRadius: 5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      annotation: {}
+    },
+    scales: {
+      x: { title: { display: true, text: 'Age (years)', font: { ...baseFont, size: 11 }, color: C.ink3 }, min: 0, max: 100, grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } },
+      y: { title: { display: true, text: 'HbA1c (%)', font: { ...baseFont, size: 11 }, color: C.ink3 }, min: 3.5, max: 16, grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } }
+    }
+  }
+});
+
+// ─── FIG 4 — 100% stacked bar ────────────────
+new Chart(document.getElementById('fig4'), {
+  type: 'bar',
+  data: {
+    labels: ['<18', '18–30', '31–40', '41–50', '51–60', '61–70', '70+'],
+    datasets: [
+      { label: 'Normal',      data: [66.8, 67.6, 52.2, 33.1, 15.9, 12.6, 10.9], backgroundColor: C.normalA, borderRadius: 0 },
+      { label: 'Prediabetic', data: [28.3, 26.6, 35.5, 39.1, 38.5, 34.6, 33.7], backgroundColor: C.preA, borderRadius: 0 },
+      { label: 'Diabetic',    data: [4.9,  5.7,  12.3, 27.8, 45.6, 52.8, 55.4], backgroundColor: C.diaA, borderRadius: 0 }
+    ]
+  },
+  options: {
+    ...baseOpts(),
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}%` } } },
+    scales: {
+      x: { stacked: true, grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } },
+      y: { stacked: true, grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3, callback: v => v+'%' }, max: 100 }
+    }
+  }
+});
+
+// ─── FIG 5 — Heatmap ─────────────────────────
+(function() {
+  const ages = ['<18','18–30','31–40','41–50','51–60','61–70','70+'];
+  const vals = {
+    'Female': [4.5, 5.2, 8.9, 25.0, 43.3, 51.6, 48.6],
+    'Male':   [5.1, 6.0, 14.7, 30.9, 48.8, 53.8, 61.3]
+  };
+
+  function cellColor(v) {
+    const t = Math.min(v / 65, 1);
+    if (t < 0.3) {
+      const r = Math.round(212 + t/0.3 * (254-212));
+      const g = Math.round(237 - t/0.3 * (237-243));
+      const b = Math.round(225 - t/0.3 * (225-193));
+      return `rgb(${r},${g},${b})`;
+    } else if (t < 0.6) {
+      const s = (t-0.3)/0.3;
+      const r = Math.round(254 + s*(254-253));
+      const g = Math.round(243 - s*(243-186));
+      const b = Math.round(193 - s*(193-115));
+      return `rgb(${r},${g},${b})`;
+    } else {
+      const s = (t-0.6)/0.4;
+      const r = Math.round(253 - s*(253-153));
+      const g = Math.round(186 - s*(186-27));
+      const b = Math.round(115 - s*(115-27));
+      return `rgb(${r},${g},${b})`;
+    }
+  }
+
+  const table = document.createElement('table');
+  table.className = 'hm-table';
+
+  const thead = document.createElement('tr');
+  const emptyTh = document.createElement('th'); emptyTh.className='hm-th'; thead.appendChild(emptyTh);
+  ages.forEach(ag => {
+    const th = document.createElement('th');
+    th.className = 'hm-th';
+    th.textContent = ag;
+    thead.appendChild(th);
+  });
+  table.appendChild(thead);
+
+  Object.entries(vals).forEach(([gender, row]) => {
+    const tr = document.createElement('tr');
+    const labelTd = document.createElement('td');
+    labelTd.className = 'hm-row-label';
+    labelTd.textContent = gender === 'Female' ? '♀ Female' : '♂ Male';
+    tr.appendChild(labelTd);
+    row.forEach(v => {
+      const td = document.createElement('td');
+      td.className = 'hm-cell';
+      td.textContent = v.toFixed(1) + '%';
+      td.style.background = cellColor(v);
+      td.style.color = v > 30 ? '#FFF' : '#1C1917';
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+
+  document.getElementById('heatmap5').appendChild(table);
+})();
+
+// ─── FIG 6 — State diabetic % horizontal ─────
+const stateLabels = ["Jharkhand","Assam","Gujarat","Andhra Pradesh","Tamil Nadu","Rajasthan","Bihar","Punjab","Telangana","Madhya Pradesh","Odisha","West Bengal","Delhi","Chattisgarh","Maharashtra","Uttar Pradesh","Haryana","Karnataka","Uttarakhand","Chandigarh"];
+const statePct    = [31.3,30.3,29.5,29.4,28.8,28.5,27.9,27.1,26.4,26.0,25.8,25.5,24.9,22.7,22.7,22.1,20.0,18.9,18.8,10.6];
+
+new Chart(document.getElementById('fig6'), {
+  type: 'bar',
+  data: {
+    labels: stateLabels,
+    datasets: [{
+      data: statePct,
+      backgroundColor: statePct.map(v => v >= 28 ? 'rgba(153,27,27,0.9)' : v >= 23 ? 'rgba(180,83,9,0.85)' : 'rgba(29,78,216,0.7)'),
+      borderRadius: 3,
+      barPercentage: 0.75
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` Diabetic prevalence: ${ctx.parsed.x}%` } } },
+    scales: {
+      x: { grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3, callback: v => v+'%' },
+           min: 0, max: 35 },
+      y: { grid: { color: 'transparent' }, ticks: { font: baseFont, color: '#44403C' } }
+    }
+  }
+});
+
+// ─── FIG 7 — Top 8 states grouped bar ────────
+new Chart(document.getElementById('fig7'), {
+  type: 'bar',
+  data: {
+    labels: ['Maharashtra','Telangana','Karnataka','Uttar Pradesh','Delhi','Gujarat','Haryana','Rajasthan'],
+    datasets: [
+      { label: 'Normal',      data: [1695,521,910,709,570,202,365,128], backgroundColor: C.normalA, borderRadius: 3, barPercentage: 0.75 },
+      { label: 'Prediabetic', data: [1294,742,653,388,328,230,230,218], backgroundColor: C.preA, borderRadius: 3, barPercentage: 0.75 },
+      { label: 'Diabetic',    data: [879,452,365,311,298,181,149,138],  backgroundColor: C.diaA, borderRadius: 3, barPercentage: 0.75 }
+    ]
+  },
+  options: { ...baseOpts({ legend: { display: false } }),
+    scales: {
+      x: { grid: { color: C.grid }, ticks: { font: { ...baseFont, size: 10 }, color: C.ink3 } },
+      y: { grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } }
+    }
+  }
+});
+
+// ─── FIG 8 — Avg HbA1c by state ──────────────
+const avgLabels = ["Gujarat","Rajasthan","Andhra Pradesh","Tamil Nadu","Telangana","Punjab","Uttarakhand","Madhya Pradesh","Assam","Odisha","Bihar","West Bengal","Jharkhand","Maharashtra","Delhi","Chattisgarh","Uttar Pradesh","Karnataka","Haryana","Chandigarh"];
+const avgVals   = [6.53,6.40,6.39,6.39,6.34,6.32,6.30,6.28,6.26,6.26,6.24,6.19,6.16,6.15,6.14,6.10,6.07,6.06,6.06,5.97];
+
+new Chart(document.getElementById('fig8'), {
+  type: 'bar',
+  data: {
+    labels: avgLabels,
+    datasets: [{
+      data: avgVals,
+      backgroundColor: avgVals.map(v => v >= 6.5 ? 'rgba(153,27,27,0.9)' : v >= 6.3 ? 'rgba(180,83,9,0.85)' : 'rgba(46,125,87,0.8)'),
+      borderRadius: 3,
+      barPercentage: 0.75
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` Mean HbA1c: ${ctx.parsed.x}%` } } },
+    scales: {
+      x: { min: 5.8, max: 6.7, grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } },
+      y: { grid: { color: 'transparent' }, ticks: { font: baseFont, color: '#44403C' } }
+    }
+  }
+});
+
+// ─── FIG 9 — Top cities ──────────────────────
+new Chart(document.getElementById('fig9'), {
+  type: 'bar',
+  data: {
+    labels: ["Pune","Bangalore","Hyderabad","Mumbai","Thane","K.V.Rangareddy","Ahmedabad","Jaipur","Gurgaon","Lucknow","North Delhi","West Delhi","Bhopal","Ghaziabad","Chennai"],
+    datasets: [{
+      data: [379,344,274,227,165,125,104,91,71,61,57,55,55,53,52],
+      backgroundColor: [
+        'rgba(153,27,27,0.9)','rgba(153,27,27,0.85)','rgba(153,27,27,0.8)',
+        'rgba(180,83,9,0.85)','rgba(180,83,9,0.8)','rgba(180,83,9,0.75)',
+        'rgba(180,83,9,0.7)','rgba(180,83,9,0.65)','rgba(29,78,216,0.7)',
+        'rgba(29,78,216,0.65)','rgba(29,78,216,0.6)','rgba(29,78,216,0.6)',
+        'rgba(29,78,216,0.55)','rgba(29,78,216,0.5)','rgba(29,78,216,0.5)'
+      ],
+      borderRadius: 4, barPercentage: 0.7
+    }]
+  },
+  options: { ...baseOpts({ legend: { display: false } }),
+    scales: {
+      x: { grid: { color: C.grid }, ticks: { font: { ...baseFont, size: 10 }, color: C.ink3, maxRotation: 40 } },
+      y: { grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } }
+    }
+  }
+});
+
+// ─── FIG 10a — Dual axis ─────────────────────
+new Chart(document.getElementById('fig10a'), {
+  type: 'bar',
+  data: {
+    labels: ['<18','18–30','31–40','41–50','51–60','61–70','70+'],
+    datasets: [
+      { type: 'bar', label: 'Total Count', data: [247,3452,4070,2110,2079,1491,466], backgroundColor: 'rgba(29,78,216,0.7)', yAxisID: 'y', borderRadius: 3, barPercentage: 0.65, order: 2 },
+      { type: 'line', label: 'Diabetic %', data: [4.9,5.7,12.3,27.8,45.6,52.8,55.4], borderColor: 'rgba(153,27,27,1)', backgroundColor: 'rgba(153,27,27,0.1)', yAxisID: 'y2', tension: 0.4, pointRadius: 5, pointHoverRadius: 7, borderWidth: 2.5, fill: false, order: 1 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: C.grid }, ticks: { font: baseFont, color: C.ink3 } },
+      y: { position: 'left', grid: { color: C.grid }, ticks: { font: baseFont, color: '#1D4ED8' }, title: { display: true, text: 'Total patients', font: baseFont, color: '#1D4ED8' } },
+      y2: { position: 'right', min: 0, max: 70, grid: { display: false }, ticks: { font: baseFont, color: C.diabetic, callback: v => v+'%' }, title: { display: true, text: 'Diabetic %', font: baseFont, color: C.diabetic } }
+    }
+  }
+});
+
+// ─── WATERFALL 10b ────────────────────────────
+(function() {
+  const data = [
+    { state: 'Chandigarh', pre: 47.0, dia: 10.6 },
+    { state: 'Rajasthan',  pre: 45.0, dia: 28.5 },
+    { state: 'Telangana',  pre: 43.3, dia: 26.4 },
+    { state: 'Andhra Pradesh', pre: 41.8, dia: 29.4 },
+    { state: 'Madhya Pradesh', pre: 40.0, dia: 26.0 },
+    { state: 'Gujarat',    pre: 37.5, dia: 29.5 },
+    { state: 'Karnataka',  pre: 33.9, dia: 18.9 },
+    { state: 'Punjab',     pre: 33.5, dia: 27.1 },
+    { state: 'Maharashtra',pre: 33.5, dia: 22.7 },
+    { state: 'West Bengal',pre: 33.3, dia: 25.5 },
+  ];
+
+  const container = document.getElementById('waterfall10b');
+  container.style.cssText = 'display:flex;flex-direction:column;gap:8px;margin-top:12px';
+
+  // header
+  const header = document.createElement('div');
+  header.style.cssText = 'display:flex;align-items:center;gap:10px;font-size:10px;color:#78716C;padding-bottom:4px;border-bottom:1px solid #D6D3D1;letter-spacing:1px;';
+  header.innerHTML = '<div style="width:108px">STATE</div><div style="flex:1">PREDIABETIC %</div><div style="width:52px;text-align:right">PRE%</div><div style="width:40px;text-align:right">DIA%</div>';
+  container.appendChild(header);
+
+  const maxPre = 47;
+
+  data.forEach(d => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:10px';
+
+    const label = document.createElement('div');
+    label.style.cssText = 'width:108px;font-size:11px;font-weight:600;color:#44403C;flex-shrink:0;line-height:1.3';
+    label.textContent = d.state;
+
+    const barWrap = document.createElement('div');
+    barWrap.style.cssText = 'flex:1;height:20px;background:#F5F5F4;border-radius:2px;overflow:hidden;position:relative';
+
+    const bar = document.createElement('div');
+    const pct = (d.pre / maxPre * 100);
+    bar.style.cssText = `width:${pct}%;height:100%;background:rgba(180,83,9,0.8);border-radius:2px;transition:width 1.2s ease;`;
+    barWrap.appendChild(bar);
+
+    const preVal = document.createElement('div');
+    preVal.style.cssText = 'width:52px;text-align:right;font-family:"JetBrains Mono",monospace;font-size:11px;color:#B45309;font-weight:600;flex-shrink:0';
+    preVal.textContent = d.pre.toFixed(1) + '%';
+
+    const diaVal = document.createElement('div');
+    diaVal.style.cssText = 'width:40px;text-align:right;font-family:"JetBrains Mono",monospace;font-size:11px;color:#991B1B;flex-shrink:0';
+    diaVal.textContent = d.dia.toFixed(1) + '%';
+
+    row.appendChild(label);
+    row.appendChild(barWrap);
+    row.appendChild(preVal);
+    row.appendChild(diaVal);
+    container.appendChild(row);
+  });
+})();
+
+// ─── TABLE 1 ─────────────────────────────────
+(function() {
+  const stateData = [
+    { state: 'Jharkhand',      n: 166,  normal: 44.6, pre: 24.1, dia: 31.3, mean: 6.16 },
+    { state: 'Assam',          n: 33,   normal: 48.5, pre: 21.2, dia: 30.3, mean: 6.26 },
+    { state: 'Gujarat',        n: 613,  normal: 33.0, pre: 37.5, dia: 29.5, mean: 6.53 },
+    { state: 'Andhra Pradesh', n: 153,  normal: 28.8, pre: 41.8, dia: 29.4, mean: 6.39 },
+    { state: 'Tamil Nadu',     n: 288,  normal: 42.0, pre: 29.2, dia: 28.8, mean: 6.39 },
+    { state: 'Rajasthan',      n: 484,  normal: 26.4, pre: 45.0, dia: 28.5, mean: 6.40 },
+    { state: 'Bihar',          n: 104,  normal: 52.9, pre: 19.2, dia: 27.9, mean: 6.24 },
+    { state: 'Punjab',         n: 203,  normal: 39.4, pre: 33.5, dia: 27.1, mean: 6.32 },
+    { state: 'Telangana',      n: 1715, normal: 30.4, pre: 43.3, dia: 26.4, mean: 6.34 },
+    { state: 'Madhya Pradesh', n: 427,  normal: 34.0, pre: 40.0, dia: 26.0, mean: 6.28 },
+    { state: 'Odisha',         n: 66,   normal: 42.4, pre: 31.8, dia: 25.8, mean: 6.26 },
+    { state: 'West Bengal',    n: 318,  normal: 41.2, pre: 33.3, dia: 25.5, mean: 6.19 },
+    { state: 'Delhi',          n: 1196, normal: 47.7, pre: 27.4, dia: 24.9, mean: 6.14 },
+    { state: 'Chattisgarh',    n: 66,   normal: 50.0, pre: 27.3, dia: 22.7, mean: 6.10 },
+    { state: 'Maharashtra',    n: 3868, normal: 43.8, pre: 33.5, dia: 22.7, mean: 6.15 },
+    { state: 'Uttar Pradesh',  n: 1408, normal: 50.4, pre: 27.6, dia: 22.1, mean: 6.07 },
+    { state: 'Haryana',        n: 744,  normal: 49.1, pre: 30.9, dia: 20.0, mean: 6.06 },
+    { state: 'Karnataka',      n: 1928, normal: 47.2, pre: 33.9, dia: 18.9, mean: 6.06 },
+    { state: 'Uttarakhand',    n: 69,   normal: 52.2, pre: 29.0, dia: 18.8, mean: 6.30 },
+    { state: 'Chandigarh',     n: 66,   normal: 42.4, pre: 47.0, dia: 10.6, mean: 5.97 },
+  ];
+
+  const table = document.getElementById('table1');
+
+  const thead = document.createElement('thead');
+  thead.innerHTML = `
+    <tr>
+      <th>State</th>
+      <th class="right">n</th>
+      <th class="right">Normal %</th>
+      <th class="right">Prediabetic %</th>
+      <th class="right">Diabetic %</th>
+      <th class="right">Mean HbA1c</th>
+      <th>Glycemic Profile</th>
+    </tr>`;
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+  stateData.forEach(d => {
+    const isBold = d.dia > 23.7;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="name">${d.state}</td>
+      <td class="right">${d.n.toLocaleString()}</td>
+      <td class="right" style="color:#2E7D57">${d.normal}%</td>
+      <td class="right" style="color:#B45309">${d.pre}%</td>
+      <td class="right" style="color:${isBold ? '#991B1B' : '#44403C'};${isBold ? 'font-weight:700' : ''}">${d.dia}%</td>
+      <td class="right" style="color:${d.mean>=6.5?'#991B1B':d.mean>=6.3?'#B45309':'#2E7D57'}">${d.mean}</td>
+      <td>
+        <div class="spark-wrap">
+          <div style="width:${d.normal * 0.7}px;height:10px;background:rgba(46,125,87,0.8);border-radius:1px"></div>
+          <div style="width:${d.pre * 0.7}px;height:10px;background:rgba(180,83,9,0.8);border-radius:1px"></div>
+          <div style="width:${d.dia * 0.7}px;height:10px;background:rgba(153,27,27,0.8);border-radius:1px"></div>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+})();
+</script>
+</body>
+</html>

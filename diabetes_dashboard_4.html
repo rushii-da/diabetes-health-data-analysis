@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Diabetes Research Dashboard — 13,915 Patients</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #0f1629;
+    --card: #141d35;
+    --border: rgba(99,179,237,0.12);
+    --normal: #3ecf8e;
+    --pre: #f59e0b;
+    --diabetic: #ef4444;
+    --accent: #63b3ed;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --glow-green: rgba(62,207,142,0.15);
+    --glow-amber: rgba(245,158,11,0.15);
+    --glow-red: rgba(239,68,68,0.15);
+    --glow-blue: rgba(99,179,237,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(62,207,142,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(99,179,237,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(239,68,68,0.02) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
+
+  /* Header */
+  header {
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+  }
+
+  .header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #e2e8f0 30%, #63b3ed 60%, #3ecf8e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s ease forwards;
+  }
+
+  .header-sub {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 8px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  /* KPI row */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .kpi-card.k1::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .kpi-card.k2::before { background: linear-gradient(90deg, var(--normal), transparent); }
+  .kpi-card.k3::before { background: linear-gradient(90deg, var(--pre), transparent); }
+  .kpi-card.k4::before { background: linear-gradient(90deg, var(--diabetic), transparent); }
+
+  .kpi-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .kpi-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .k1 .kpi-value { color: var(--accent); }
+  .k2 .kpi-value { color: var(--normal); }
+  .k3 .kpi-value { color: var(--pre); }
+  .k4 .kpi-value { color: var(--diabetic); }
+
+  /* Grid layout */
+  .grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid-1-2 { grid-template-columns: 1fr 2fr; }
+  .grid-2-1 { grid-template-columns: 2fr 1fr; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .chart-card:hover { border-color: rgba(99,179,237,0.3); }
+
+  .chart-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: 0.03;
+    background: radial-gradient(circle, white, transparent);
+    pointer-events: none;
+  }
+
+  .chart-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .chart-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+  }
+
+  .chart-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  canvas { max-width: 100%; }
+
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-wrap-tall { position: relative; height: 340px; }
+  .chart-wrap-sm { position: relative; height: 200px; }
+
+  /* Legend custom */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Insight badge */
+  .insight {
+    background: rgba(99,179,237,0.08);
+    border: 1px solid rgba(99,179,237,0.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .insight.red { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.2); color: #fca5a5; }
+  .insight.green { background: rgba(62,207,142,0.08); border-color: rgba(62,207,142,0.2); color: #6ee7b7; }
+  .insight.amber { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.2); color: #fcd34d; }
+
+  /* Horizontal bar mini */
+  .h-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .h-bar-row { display: flex; flex-direction: column; gap: 3px; }
+  .h-bar-label { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; }
+  .h-bar-track { height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; }
+  .h-bar-fill { height: 100%; border-radius: 3px; transition: width 1.5s ease; }
+
+  /* Heatmap */
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: 60px repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .hm-cell {
+    aspect-ratio: 1.5;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    transition: transform 0.2s;
+  }
+  .hm-cell:hover { transform: scale(1.15); z-index: 10; }
+  .hm-header { font-size: 9px; color: var(--muted); text-align: center; display: flex; align-items: center; justify-content: center; }
+  .hm-row-label { font-size: 10px; color: var(--muted); display: flex; align-items: center; }
+
+  /* Footer */
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .chart-card:nth-child(1) { animation-delay: 0.1s; }
+  .chart-card:nth-child(2) { animation-delay: 0.2s; }
+  .chart-card:nth-child(3) { animation-delay: 0.3s; }
+  .kpi-card:nth-child(1) { animation-delay: 0.3s; }
+  .kpi-card:nth-child(2) { animation-delay: 0.4s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.5s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.6s; }
+
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-1-2, .grid-2-1 { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <header>
+    <div class="header-eyebrow">India · HbA1c Cohort Study · n = 13,915</div>
+    <h1>Diabetes Surveillance<br>Research Dashboard</h1>
+    <div class="header-sub">Population-level glycemic status across 20 Indian states — age, gender & geography</div>
+  </header>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi-card k1">
+      <div class="kpi-label">Total Patients</div>
+      <div class="kpi-value">13,915</div>
+      <div class="kpi-sub">20 states · 136 cities</div>
+    </div>
+    <div class="kpi-card k2">
+      <div class="kpi-label">Normal (HbA1c &lt;5.7)</div>
+      <div class="kpi-value">42.3%</div>
+      <div class="kpi-sub">5,891 individuals</div>
+    </div>
+    <div class="kpi-card k3">
+      <div class="kpi-label">Prediabetic (5.7–6.4)</div>
+      <div class="kpi-value">34.0%</div>
+      <div class="kpi-sub">4,733 individuals</div>
+    </div>
+    <div class="kpi-card k4">
+      <div class="kpi-label">Diabetic (HbA1c ≥6.5)</div>
+      <div class="kpi-value">23.7%</div>
+      <div class="kpi-sub">3,291 individuals</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-title">Glycemic Landscape — Population Overview</div>
+  <div class="grid grid-3">
+
+    <!-- VIZ 01 — Donut: Overall Distribution -->
+    <div class="chart-card">
+      <div class="chart-number">01</div>
+      <div class="chart-title">Glycemic Status Distribution</div>
+      <div class="chart-subtitle">Overall cohort composition by HbA1c category</div>
+      <div class="chart-wrap-sm"><canvas id="chart1"></canvas></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#3ecf8e"></div>Normal 42.3%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>Prediabetic 34.0%</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>Diabetic 23.7%</div>
+      </div>
+      <div class="insight amber">⚡ 57.7% of the cohort is in a glycemic risk zone — only 4 in 10 are metabolically normal.</div>
+    </div>
+
+    <!-- VIZ 02 — Bar: Gender Breakdown -->
+    <div class="chart-card">
+      <div class="chart-number">02</div>
+      <div class="chart-title">Gender × Glycemic Status</div>
+      <div class="chart-subtitle">Count of each category split by biological sex</div>
+      <div class="chart-wrap"><canvas id="chart2"></canvas></div>
+      <div class="insight">↑ Males show higher diabetic counts (1,822) vs females (1,469) across the cohort.</div>
+    </div>
+
+    <!-- VIZ 03 — HbA1c histogram -->
+    <div class="chart-card">
+      <div class="chart-number">03</div>
+      <div class="chart-title">HbA1c Value Distribution</div>
+      <div class="chart-subtitle">Frequency density across the full HbA1c spectrum</div>
+      <div class="chart-wrap"><canvas id="chart3"></canvas></div>
+      <div class="insight green">Large concentration near 5.5–5.6 reflects healthy population; long tail into >8 marks severe cases.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-title">Age & Life-Stage Dynamics</div>
+  <div class="grid grid-2">
+
+    <!-- VIZ 04 — Stacked bar: Age Group × Category -->
+    <div class="chart-card">
+      <div class="chart-number">04</div>
+      <div class="chart-title">Glycemic Risk Across Age Groups</div>
+      <div class="chart-subtitle">Stacked count — how diabetes burden shifts with age</div>
+      <div class="chart-wrap-tall"><canvas id="chart4"></canvas></div>
+      <div class="insight red">⚠️ 51–60 age band carries the highest diabetic count (948). Risk accelerates sharply post-40.</div>
+    </div>
+
+    <!-- VIZ 05 — Heatmap: Gender × Age → Diabetic % -->
+    <div class="chart-card">
+      <div class="chart-number">05</div>
+      <div class="chart-title">Diabetic Prevalence Heatmap</div>
+      <div class="chart-subtitle">% diabetic by gender × age group</div>
+      <div id="heatmap"></div>
+      <div class="insight amber">Males aged 70+ hit 61.3% diabetic rate. Gender gap widens significantly in midlife (41–60).</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-title">State & Geographic Intelligence</div>
+  <div class="grid grid-2">
+
+    <!-- VIZ 06 — Horizontal bar: State diabetic % -->
+    <div class="chart-card">
+      <div class="chart-number">06</div>
+      <div class="chart-title">State-wise Diabetic Prevalence Rate</div>
+      <div class="chart-subtitle">% of each state's population classified diabetic</div>
+      <div class="chart-wrap-tall"><canvas id="chart6"></canvas></div>
+      <div class="insight red">Jharkhand (31.3%), Assam (30.3%) & Gujarat (29.5%) lead in diabetic prevalence rates.</div>
+    </div>
+
+    <!-- VIZ 07 — Grouped bar: State categories top 8 -->
+    <div class="chart-card">
+      <div class="chart-number">07</div>
+      <div class="chart-title">Top States — Full Category Breakdown</div>
+      <div class="chart-subtitle">Absolute counts of Normal / Prediabetic / Diabetic</div>
+      <div class="chart-wrap-tall"><canvas id="chart7"></canvas></div>
+      <div class="insight">Maharashtra dominates in volume across all categories due to largest cohort representation.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-title">Clinical & City Intelligence</div>
+  <div class="grid grid-1-2">
+
+    <!-- VIZ 08 — Bar: Avg HbA1c by state -->
+    <div class="chart-card">
+      <div class="chart-number">08</div>
+      <div class="chart-title">Average HbA1c by State</div>
+      <div class="chart-subtitle">Mean glycated haemoglobin value per state</div>
+      <div class="chart-wrap-tall"><canvas id="chart8"></canvas></div>
+      <div class="insight amber">Gujarat (6.53) has the highest mean HbA1c — approaching diabetic threshold on average.</div>
+    </div>
+
+    <!-- VIZ 09 — Top 15 cities diabetic count -->
+    <div class="chart-card">
+      <div class="chart-number">09</div>
+      <div class="chart-title">Top 15 Cities by Diabetic Patient Count</div>
+      <div class="chart-subtitle">Absolute diabetic case load by urban centre</div>
+      <div class="chart-wrap-tall"><canvas id="chart9"></canvas></div>
+      <div class="insight red">Pune (379), Bangalore (344) & Hyderabad (274) are the top three diabetic burden cities.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-title">Early Warning — Prediabetes Pipeline</div>
+  <div class="grid grid-2">
+
+    <!-- VIZ 10 — Prediabetic % by state -->
+    <div class="chart-card">
+      <div class="chart-number">10</div>
+      <div class="chart-title">Prediabetic Pipeline by State</div>
+      <div class="chart-subtitle">% in prediabetic range — future conversion risk</div>
+      <div class="chart-wrap-tall"><canvas id="chart10"></canvas></div>
+      <div class="insight amber">Chandigarh (47%) has near-equal prediabetic to normal ratio — a latent epidemic risk signal.</div>
+    </div>
+
+    <!-- Summary findings -->
+    <div class="chart-card" style="display:flex;flex-direction:column;gap:16px;justify-content:center;">
+      <div class="chart-title" style="font-size:20px; margin-bottom: 4px;">Key Research Findings</div>
+      <div class="chart-subtitle" style="margin-bottom:0">Summary of critical patterns from 13,915 patient records</div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+        <div style="padding:14px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:10px;font-size:12px;line-height:1.6;color:#fca5a5;">
+          <strong style="display:block;margin-bottom:4px;letter-spacing:1px;font-size:10px;text-transform:uppercase;">🔴 High Risk</strong>
+          1 in 4 patients is already diabetic. Among those 61–70 years old, over 52% have crossed the threshold.
+        </div>
+        <div style="padding:14px;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:10px;font-size:12px;line-height:1.6;color:#fcd34d;">
+          <strong style="display:block;margin-bottom:4px;letter-spacing:1px;font-size:10px;text-transform:uppercase;">🟡 Pipeline Risk</strong>
+          34% are prediabetic — without intervention, a significant portion will convert. Chandigarh and Rajasthan face the steepest prediabetic burden (45–47%).
+        </div>
+        <div style="padding:14px;background:rgba(62,207,142,0.06);border:1px solid rgba(62,207,142,0.2);border-radius:10px;font-size:12px;line-height:1.6;color:#6ee7b7;">
+          <strong style="display:block;margin-bottom:4px;letter-spacing:1px;font-size:10px;text-transform:uppercase;">🟢 Opportunity</strong>
+          58% of patients aged 18–30 are Normal. Early-age screening and lifestyle intervention in this cohort has the highest preventive ROI.
+        </div>
+        <div style="padding:14px;background:rgba(99,179,237,0.06);border:1px solid rgba(99,179,237,0.2);border-radius:10px;font-size:12px;line-height:1.6;color:#93c5fd;">
+          <strong style="display:block;margin-bottom:4px;letter-spacing:1px;font-size:10px;text-transform:uppercase;">📍 Geographic Priority</strong>
+          Jharkhand, Assam, Gujarat and Andhra Pradesh need immediate public health resource allocation — all above 29% diabetic prevalence.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>INDIA DIABETES RESEARCH DASHBOARD · HbA1c COHORT · N = 13,915</span>
+    <span>VISUAL ANALYSIS · 10 KEY DIMENSIONS</span>
+  </footer>
+</div>
+
+<script>
+Chart.defaults.color = '#64748b';
+Chart.defaults.font.family = "'DM Mono', monospace";
+Chart.defaults.font.size = 11;
+
+const COLORS = {
+  normal: '#3ecf8e',
+  pre: '#f59e0b',
+  diabetic: '#ef4444',
+  accent: '#63b3ed',
+  normalA: 'rgba(62,207,142,0.85)',
+  preA: 'rgba(245,158,11,0.85)',
+  diabeticA: 'rgba(239,68,68,0.85)',
+  accentA: 'rgba(99,179,237,0.85)',
+  grid: 'rgba(255,255,255,0.05)',
+};
+
+const baseOpts = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { grid: { color: COLORS.grid }, ticks: { color: '#475569' } },
+    y: { grid: { color: COLORS.grid }, ticks: { color: '#475569' } }
+  }
+};
+
+// CHART 1 — Donut
+new Chart(document.getElementById('chart1'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Normal', 'Prediabetic', 'Diabetic'],
+    datasets: [{
+      data: [5891, 4733, 3291],
+      backgroundColor: [COLORS.normalA, COLORS.preA, COLORS.diabeticA],
+      borderColor: '#141d35',
+      borderWidth: 4,
+      hoverOffset: 10
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed.toLocaleString()}` } }
+    }
+  }
+});
+
+// CHART 2 — Grouped bar: gender
+new Chart(document.getElementById('chart2'), {
+  type: 'bar',
+  data: {
+    labels: ['Normal', 'Prediabetic', 'Diabetic'],
+    datasets: [
+      { label: 'Female', data: [2399, 2179, 1469], backgroundColor: 'rgba(167,139,250,0.85)', borderRadius: 5 },
+      { label: 'Male', data: [3492, 2554, 1822], backgroundColor: 'rgba(99,179,237,0.85)', borderRadius: 5 }
+    ]
+  },
+  options: {
+    ...baseOpts,
+    plugins: {
+      legend: { display: true, position: 'top', labels: { color: '#94a3b8', boxWidth: 10, font: { size: 10 } } }
+    }
+  }
+});
+
+// CHART 3 — HbA1c histogram
+new Chart(document.getElementById('chart3'), {
+  type: 'bar',
+  data: {
+    labels: ['≤4.5','4.6','4.7','4.8','4.9','5.0','5.1','5.2','5.3','5.4','5.5',
+             '5.7','5.8','5.9','6.0','6.1','6.2','6.3','6.4',
+             '6.5','7.0','7.5','8.0','8.5','9.0','9.5','10+'],
+    datasets: [{
+      label: 'Count',
+      data: [86,6,6,18,29,44,86,93,165,246,382+492+630+794+902+1983,
+             1027,813,774,588,466,400,371,294,
+             946,479,433,281,255,168,152,283],
+      backgroundColor: (ctx) => {
+        const i = ctx.dataIndex;
+        if (i < 10) return COLORS.normalA;
+        if (i < 19) return COLORS.preA;
+        return COLORS.diabeticA;
+      },
+      borderRadius: 3,
+      barPercentage: 0.95
+    }]
+  },
+  options: {
+    ...baseOpts,
+    plugins: { legend: { display: false }, tooltip: { mode: 'index' } }
+  }
+});
+
+// CHART 4 — Stacked Age × Category
+new Chart(document.getElementById('chart4'), {
+  type: 'bar',
+  data: {
+    labels: ['<18','18–30','31–40','41–50','51–60','61–70','70+'],
+    datasets: [
+      { label: 'Normal',     data: [165,2335,2123,698,331,188,51], backgroundColor: COLORS.normalA, borderRadius: 2 },
+      { label: 'Prediabetic',data: [70,919,1445,826,800,516,157],  backgroundColor: COLORS.preA, borderRadius: 2 },
+      { label: 'Diabetic',   data: [12,198,502,586,948,787,258],   backgroundColor: COLORS.diabeticA, borderRadius: 2 }
+    ]
+  },
+  options: {
+    ...baseOpts,
+    plugins: { legend: { display: true, position: 'top', labels: { color: '#94a3b8', boxWidth: 10, font: { size: 10 } } } },
+    scales: {
+      x: { stacked: true, grid: { color: COLORS.grid } },
+      y: { stacked: true, grid: { color: COLORS.grid } }
+    }
+  }
+});
+
+// CHART 5 — HEATMAP (custom DOM)
+(function buildHeatmap() {
+  const ageGroups = ['<18','18–30','31–40','41–50','51–60','61–70','70+'];
+  const data = {
+    female: [4.5, 5.2, 8.9, 25.0, 43.3, 51.6, 48.6],
+    male:   [5.1, 6.0, 14.7, 30.9, 48.8, 53.8, 61.3]
+  };
+
+  const container = document.getElementById('heatmap');
+  container.style.marginTop = '12px';
+
+  // Color scale: 0%→ dark, 60%→ red
+  function colorFor(val) {
+    const t = Math.min(val / 65, 1);
+    const r = Math.round(20 + t * 219);
+    const g = Math.round(160 - t * 92);
+    const b = Math.round(80 - t * 44);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'heatmap-grid';
+
+  // Header row
+  const emptyCell = document.createElement('div');
+  grid.appendChild(emptyCell);
+  ageGroups.forEach(ag => {
+    const h = document.createElement('div');
+    h.className = 'hm-header';
+    h.textContent = ag;
+    grid.appendChild(h);
+  });
+
+  ['female','male'].forEach(gender => {
+    const rowLabel = document.createElement('div');
+    rowLabel.className = 'hm-row-label';
+    rowLabel.textContent = gender === 'female' ? '♀ F' : '♂ M';
+    grid.appendChild(rowLabel);
+
+    data[gender].forEach(val => {
+      const cell = document.createElement('div');
+      cell.className = 'hm-cell';
+      cell.textContent = val + '%';
+      cell.style.background = colorFor(val);
+      cell.style.color = val > 30 ? '#fff' : '#1e293b';
+      cell.title = `${gender} ${val}% diabetic`;
+      grid.appendChild(cell);
+    });
+  });
+
+  container.appendChild(grid);
+
+  // Color scale legend
+  const scale = document.createElement('div');
+  scale.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:12px;font-size:10px;color:#475569;';
+  scale.innerHTML = '<span>Low 0%</span><div style="flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,rgb(20,160,80),rgb(180,100,50),rgb(239,68,68))"></div><span>High 65%</span>';
+  container.appendChild(scale);
+})();
+
+// CHART 6 — Horizontal state diabetic %
+const stateLabels = ["Jharkhand","Assam","Gujarat","Andhra Pradesh","Tamil Nadu","Rajasthan","Bihar","Punjab","Telangana","Madhya Pradesh","Odisha","West Bengal","Delhi","Chattisgarh","Maharashtra","Uttar Pradesh","Haryana","Karnataka","Uttarakhand","Chandigarh"];
+const statePct    = [31.3,30.3,29.5,29.4,28.8,28.5,27.9,27.1,26.4,26.0,25.8,25.5,24.9,22.7,22.7,22.1,20.0,18.9,18.8,10.6];
+
+new Chart(document.getElementById('chart6'), {
+  type: 'bar',
+  data: {
+    labels: stateLabels,
+    datasets: [{
+      data: statePct,
+      backgroundColor: statePct.map(v => v >= 28 ? COLORS.diabeticA : v >= 24 ? COLORS.preA : 'rgba(99,179,237,0.7)'),
+      borderRadius: 4,
+      barPercentage: 0.75
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x}%` } } },
+    scales: {
+      x: { grid: { color: COLORS.grid }, ticks: { callback: v => v+'%' } },
+      y: { grid: { color: COLORS.grid }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// CHART 7 — Top states grouped bar
+const topStates = ["Maharashtra","Telangana","Karnataka","Uttar Pradesh","Delhi","Gujarat","Haryana","Rajasthan"];
+new Chart(document.getElementById('chart7'), {
+  type: 'bar',
+  data: {
+    labels: topStates,
+    datasets: [
+      { label: 'Normal',     data: [1695,521,910,709,570,202,365,128], backgroundColor: COLORS.normalA, borderRadius: 3 },
+      { label: 'Prediabetic',data: [1294,742,653,388,328,230,230,218], backgroundColor: COLORS.preA, borderRadius: 3 },
+      { label: 'Diabetic',   data: [879,452,365,311,298,181,149,138],  backgroundColor: COLORS.diabeticA, borderRadius: 3 }
+    ]
+  },
+  options: {
+    ...baseOpts,
+    plugins: { legend: { display: true, position: 'top', labels: { color: '#94a3b8', boxWidth: 10, font: { size: 10 } } } },
+    scales: {
+      x: { grid: { color: COLORS.grid }, ticks: { font: { size: 9 } } },
+      y: { grid: { color: COLORS.grid } }
+    }
+  }
+});
+
+// CHART 8 — Avg HbA1c horizontal bar
+const stateAvgLabels = ["Gujarat","Rajasthan","Andhra Pradesh","Tamil Nadu","Telangana","Punjab","Uttarakhand","Madhya Pradesh","Assam","Odisha","Bihar","West Bengal","Jharkhand","Maharashtra","Delhi","Chattisgarh","Uttar Pradesh","Karnataka","Haryana","Chandigarh"];
+const stateAvgVals   = [6.53,6.40,6.39,6.39,6.34,6.32,6.30,6.28,6.26,6.26,6.24,6.19,6.16,6.15,6.14,6.10,6.07,6.06,6.06,5.97];
+
+new Chart(document.getElementById('chart8'), {
+  type: 'bar',
+  data: {
+    labels: stateAvgLabels,
+    datasets: [{
+      data: stateAvgVals,
+      backgroundColor: stateAvgVals.map(v => v >= 6.5 ? COLORS.diabeticA : v >= 6.3 ? COLORS.preA : COLORS.accentA),
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` HbA1c: ${ctx.parsed.x}` } } },
+    scales: {
+      x: { min: 5.8, grid: { color: COLORS.grid } },
+      y: { grid: { color: COLORS.grid }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// CHART 9 — Top cities
+const cityLabels = ["Pune","Bangalore","Hyderabad","Mumbai","Thane","K.V.Rangareddy","Ahmedabad","Jaipur","Gurgaon","Lucknow","North Delhi","West Delhi","Bhopal","Ghaziabad","Chennai"];
+const cityVals   = [379,344,274,227,165,125,104,91,71,61,57,55,55,53,52];
+
+new Chart(document.getElementById('chart9'), {
+  type: 'bar',
+  data: {
+    labels: cityLabels,
+    datasets: [{
+      data: cityVals,
+      backgroundColor: cityVals.map((v,i) => {
+        const a = 0.9 - i*0.04;
+        return `rgba(239,68,68,${Math.max(a,0.4)})`;
+      }),
+      borderRadius: 5
+    }]
+  },
+  options: {
+    ...baseOpts,
+    scales: {
+      x: { grid: { color: COLORS.grid }, ticks: { font: { size: 9 }, maxRotation: 35 } },
+      y: { grid: { color: COLORS.grid } }
+    }
+  }
+});
+
+// CHART 10 — Prediabetic % by state
+const preStates = ["Chandigarh","Rajasthan","Telangana","Andhra Pradesh","Madhya Pradesh","Gujarat","Karnataka","Punjab","Maharashtra","West Bengal","Odisha","Haryana","Tamil Nadu","Uttarakhand","Uttar Pradesh","Delhi","Chattisgarh","Jharkhand","Assam","Bihar"];
+const preVals   = [47.0,45.0,43.3,41.8,40.0,37.5,33.9,33.5,33.5,33.3,31.8,30.9,29.2,29.0,27.6,27.4,27.3,24.1,21.2,19.2];
+
+new Chart(document.getElementById('chart10'), {
+  type: 'bar',
+  data: {
+    labels: preStates,
+    datasets: [{
+      data: preVals,
+      backgroundColor: preVals.map(v => v >= 40 ? 'rgba(245,158,11,0.9)' : 'rgba(245,158,11,0.55)'),
+      borderRadius: 4,
+      barPercentage: 0.75
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x}%` } } },
+    scales: {
+      x: { grid: { color: COLORS.grid }, ticks: { callback: v => v+'%' } },
+      y: { grid: { color: COLORS.grid }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+</script>
+</body>
+</html>
